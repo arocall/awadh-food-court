@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Minimalist Dark Navy Theme — Awadh Avenue Mall, Barabanki
+ * Clean slate-navy app aesthetic infused with exact logo colors:
+ * Mall Navy (#062F65) • Antique Gold (#C1AB5F) • Emerald Accent (#34D399)
+ */
+:root {
+  --royal-primary: #062f65;       /* Exact mall logo navy */
+  --royal-primary-deep: #091324;  /* Minimalist midnight navy canvas */
+  --royal-primary-soft: #103b75;  /* Elevated interactive navy */
+  --royal-gold: #c1ab5f;          /* Exact mall logo antique gold */
+  --royal-gold-light: #e2cc7a;    /* Soft champagne gold */
+  --royal-gold-dark: #c1ab5f;     /* Legible gold accent on dark */
+  --royal-bg: #091324;            /* Main page background */
+  --royal-surface: #152238;       /* Card surface (matching concept screenshot) */
+  --royal-surface-alt: #1f2f4a;   /* Input / subtle elevated surface */
+  --royal-text: #f1f5f9;          /* Crisp white-slate text */
+  --royal-text-muted: #94a3b8;    /* Soft readable muted slate */
+  --royal-border: #253654;        /* Subtle hairline border */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--royal-bg);
+    color: var(--royal-text);
+  }
+
+  /* Keep UI typography crisp & modern; use serif selectively via .font-brand */
+  .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-brand {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+}
+
+.royal-card {
+  background: var(--royal-surface);
+  border: 1px solid var(--royal-border);
+  box-shadow: 0 4px 20px -12px rgba(0, 0, 0, 0.55);
+}
+
+.royal-btn-primary {
+  background: var(--royal-primary);
+  color: #f8fafc;
+  border: 1px solid rgba(193, 171, 95, 0.45);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.royal-btn-primary:hover:not(:disabled) {
+  background: var(--royal-primary-soft);
+  border-color: var(--royal-gold-light);
+}
+
+.royal-btn-gold {
+  background: var(--royal-gold);
+  color: #071426;
+  border: 1px solid rgba(226, 204, 122, 0.6);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.royal-btn-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.royal-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--royal-border);
+  background: var(--royal-surface-alt);
+  color: #f8fafc;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.royal-input:focus {
+  outline: none;
+  border-color: var(--royal-gold);
+  background: #233554;
+  box-shadow: 0 0 0 2px rgba(193, 171, 95, 0.2);
+}
+
+.royal-input::placeholder {
+  color: #7c8fa8;
+}
+
+.royal-input option {
+  background: #152238;
+  color: #f8fafc;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
